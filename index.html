@@ -1,0 +1,1937 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>탁민주 | Frontend Developer</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+      :root {
+        --bg: #08080f;
+        --bg-1: #0e0e1a;
+        --bg-2: #141424;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-2: rgba(255, 255, 255, 0.12);
+        --text: #f0eff8;
+        --text-2: #9997b8;
+        --text-3: #5e5c7a;
+        --fe: #a78bfa; /* violet */
+        --fe-dim: rgba(167, 139, 250, 0.12);
+        --fs: #38bdf8; /* sky */
+        --fs-dim: rgba(56, 189, 248, 0.1);
+        --green: #34d399;
+        --radius: 16px;
+        --radius-s: 10px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: "Inter", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ════════════════════ NAV ════════════════════ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 99;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        background: rgba(8, 8, 15, 0.7);
+        backdrop-filter: blur(20px) saturate(1.5);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: var(--text);
+      }
+      .nav-logo span {
+        color: var(--fe);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        text-decoration: none;
+        transition: color 0.2s;
+        letter-spacing: 0.2px;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .nav-blog {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--fe);
+        text-decoration: none;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+        padding: 0.38rem 1rem;
+        border-radius: 999px;
+        transition: background 0.2s;
+      }
+      .nav-blog:hover {
+        background: var(--fe-dim);
+      }
+
+      /* ════════════════════ HERO ════════════════════ */
+      .hero {
+        min-height: 100vh;
+        padding: 110px 2rem 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-glow {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.25;
+      }
+      .hero-glow-1 {
+        width: 500px;
+        height: 500px;
+        background: #6d28d9;
+        top: -100px;
+        left: -80px;
+      }
+      .hero-glow-2 {
+        width: 400px;
+        height: 400px;
+        background: #0284c7;
+        bottom: -80px;
+        right: -60px;
+      }
+
+      .hero-inner {
+        max-width: 780px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.4rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: var(--text-2);
+        border: 1px solid var(--border-2);
+        padding: 0.3rem 0.9rem;
+        border-radius: 999px;
+        background: var(--bg-1);
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        display: inline-block;
+        animation: blink 2s ease infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+        font-weight: 900;
+        letter-spacing: -2.5px;
+        line-height: 1.1;
+        word-break: keep-all;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--fe);
+      }
+
+      .hero-sub {
+        font-size: 1.05rem;
+        color: var(--text-2);
+        line-height: 1.8;
+        max-width: 520px;
+        word-break: keep-all;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1.3rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: none;
+      }
+      .btn-primary {
+        background: var(--fe);
+        color: #0a0015;
+      }
+      .btn-primary:hover {
+        opacity: 0.85;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-2);
+        border: 1px solid var(--border-2);
+      }
+      .btn-ghost:hover {
+        color: var(--text);
+        border-color: var(--fe);
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 2.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+      .stat-num {
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: -1px;
+        color: var(--text);
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: var(--text-3);
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+
+      /* ════════════════════ SECTION ════════════════════ */
+      .section {
+        padding: 6rem 2rem;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .section-eyebrow {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: var(--text-3);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+      .section-title {
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        font-weight: 900;
+        letter-spacing: -1.5px;
+        margin-bottom: 0.5rem;
+      }
+      .section-desc {
+        font-size: 0.9rem;
+        color: var(--text-2);
+        margin-bottom: 3rem;
+        word-break: keep-all;
+      }
+      .hr {
+        height: 1px;
+        background: var(--border);
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      /* ════════════════════ BLOG ════════════════════ */
+      .blog-hero {
+        background: var(--bg-1);
+        border: 1px solid var(--border-2);
+        border-radius: var(--radius);
+        padding: 2rem 2.2rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 2rem;
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.25s;
+        margin-bottom: 2rem;
+      }
+      .blog-hero:hover {
+        border-color: rgba(167, 139, 250, 0.4);
+      }
+      .blog-hero-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--fe);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+      }
+      .blog-hero-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.3rem;
+      }
+      .blog-hero-url {
+        font-size: 0.82rem;
+        color: var(--text-3);
+      }
+      .blog-hero-arrow {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--fe-dim);
+        border: 1px solid rgba(167, 139, 250, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--fe);
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .blog-hero:hover .blog-hero-arrow {
+        background: rgba(167, 139, 250, 0.22);
+      }
+
+      .blog-cats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .blog-cat {
+        background: var(--bg-1);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-s);
+        padding: 1.2rem 1.3rem;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .blog-cat:hover {
+        border-color: var(--border-2);
+        background: var(--bg-2);
+      }
+      .blog-cat-icon {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+      .blog-cat-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-bottom: 0.15rem;
+      }
+      .blog-cat-desc {
+        font-size: 0.75rem;
+        color: var(--text-3);
+      }
+
+      .blog-recent {
+      }
+      .blog-recent-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-3);
+        margin-bottom: 1rem;
+      }
+      .blog-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .blog-post {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1.1rem;
+        border-radius: var(--radius-s);
+        background: var(--bg-1);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.2s;
+        gap: 1rem;
+      }
+      .blog-post:hover {
+        border-color: var(--border-2);
+      }
+      .blog-post-cat {
+        font-size: 0.65rem;
+        font-weight: 600;
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .cat-algo {
+        background: rgba(167, 139, 250, 0.15);
+        color: var(--fe);
+      }
+      .cat-cs {
+        background: rgba(56, 189, 248, 0.12);
+        color: var(--fs);
+      }
+      .cat-dev {
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--green);
+      }
+      .blog-post-title {
+        font-size: 0.85rem;
+        font-weight: 500;
+        flex: 1;
+      }
+      .blog-post-date {
+        font-size: 0.72rem;
+        color: var(--text-3);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* ════════════════════ TIMELINE ════════════════════ */
+      .timeline-legend {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        align-items: center;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .legend-dot.fe {
+        background: var(--fe);
+      }
+      .legend-dot.fs {
+        background: var(--fs);
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 2rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 8px;
+        width: 2px;
+        bottom: 0;
+        background: linear-gradient(
+          to bottom,
+          var(--border-2) 0%,
+          transparent 100%
+        );
+      }
+
+      .tl-item {
+        position: relative;
+        margin-bottom: 2rem;
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .tl-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .tl-dot {
+        position: absolute;
+        left: -2rem;
+        top: 1.4rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid var(--bg);
+        transform: translateX(-3px);
+      }
+      .tl-dot.fe {
+        background: var(--fe);
+        box-shadow: 0 0 0 4px var(--fe-dim);
+      }
+      .tl-dot.fs {
+        background: var(--fs);
+        box-shadow: 0 0 0 4px var(--fs-dim);
+      }
+
+      .tl-card {
+        background: var(--bg-1);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem 1.8rem;
+        transition: border-color 0.2s;
+      }
+      .tl-card:hover {
+        border-color: var(--border-2);
+      }
+      .tl-card.fe {
+        border-left: 3px solid var(--fe);
+      }
+      .tl-card.fs {
+        border-left: 3px solid var(--fs);
+      }
+
+      .tl-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.9rem;
+      }
+      .tl-company {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .tl-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.25rem;
+      }
+      .tl-period {
+        font-size: 0.75rem;
+        color: var(--text-3);
+        font-weight: 500;
+      }
+      .tl-badge {
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.18rem 0.55rem;
+        border-radius: 4px;
+        letter-spacing: 0.3px;
+      }
+      .tl-badge.fe {
+        background: var(--fe-dim);
+        color: var(--fe);
+      }
+      .tl-badge.fs {
+        background: var(--fs-dim);
+        color: var(--fs);
+      }
+
+      .tl-role {
+        font-size: 0.8rem;
+        color: var(--text-2);
+        margin-bottom: 0.5rem;
+      }
+      .tl-quote {
+        font-size: 0.82rem;
+        color: var(--text-3);
+        font-style: italic;
+        margin-bottom: 1rem;
+        padding-left: 0.75rem;
+        border-left: 2px solid var(--border-2);
+      }
+
+      .tl-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-bottom: 1.2rem;
+      }
+      .tl-tag {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 0.2rem 0.55rem;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--text-2);
+      }
+
+      .tl-achievements {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .ach {
+        border-radius: var(--radius-s);
+        padding: 0.8rem 1rem;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+      }
+      .ach-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+      }
+      .ach-body {
+        font-size: 0.78rem;
+        color: var(--text-2);
+        line-height: 1.65;
+      }
+      .ach-result {
+        font-size: 0.75rem;
+        color: var(--green);
+        margin-top: 0.3rem;
+        font-weight: 600;
+      }
+
+      /* ════════════════════ SKILLS ════════════════════ */
+      .skill-table {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .skill-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 1.5rem;
+        align-items: center;
+        padding: 0.95rem 1.4rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .skill-row:last-child {
+        border-bottom: none;
+      }
+      .skill-row:nth-child(odd) {
+        background: var(--bg-1);
+      }
+      .skill-row:nth-child(even) {
+        background: var(--bg-2);
+      }
+      .skill-cat {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--text-3);
+      }
+      .skill-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .chip {
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.22rem 0.6rem;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .chip.primary {
+        border-color: rgba(167, 139, 250, 0.35);
+        color: var(--fe);
+        background: var(--fe-dim);
+      }
+      @media (max-width: 640px) {
+        .skill-row {
+          grid-template-columns: 1fr;
+          gap: 0.6rem;
+        }
+      }
+
+      /* ════════════════════ ACTIVITY ════════════════════ */
+      .activity-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .activity-row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 2rem;
+        align-items: start;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .activity-row:first-child {
+        padding-top: 0;
+      }
+      .activity-row:last-child {
+        border-bottom: none;
+      }
+      .activity-row-left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .activity-row-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+      .activity-row-period {
+        font-size: 0.75rem;
+        color: var(--text-3);
+      }
+      .activity-row-badge {
+        display: inline-flex;
+        align-self: flex-start;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.15rem 0.55rem;
+        border-radius: 5px;
+        background: var(--fe-dim);
+        color: var(--fe);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+      }
+      .activity-row-desc {
+        font-size: 0.84rem;
+        color: var(--text-2);
+        line-height: 1.75;
+        padding-top: 0.1rem;
+      }
+      @media (max-width: 640px) {
+        .activity-row {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+      }
+
+      /* ════════════════════ EDUCATION ════════════════════ */
+      .edu-items {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+      .edu-item {
+        position: relative;
+        padding-left: 1.5rem;
+        border-left: 2px solid var(--border-2);
+      }
+      .edu-item::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--fe);
+        border: 2px solid var(--bg);
+      }
+      .edu-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.6rem;
+      }
+      .edu-school {
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 0.15rem;
+      }
+      .edu-dept {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        margin-bottom: 0.2rem;
+      }
+      .edu-period {
+        font-size: 0.75rem;
+        color: var(--text-3);
+      }
+      .edu-badges {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.35rem;
+      }
+      .gpa-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.2rem 0.7rem;
+        border-radius: 6px;
+        background: rgba(52, 211, 153, 0.1);
+        color: var(--green);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+      }
+      .status-badge {
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.15rem 0.55rem;
+        border-radius: 5px;
+        background: var(--fe-dim);
+        color: var(--fe);
+      }
+      .edu-detail {
+        margin-top: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .edu-detail-row {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .edu-detail-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: var(--text-3);
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding-top: 0.1rem;
+        min-width: 56px;
+      }
+      .edu-detail-value {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        line-height: 1.7;
+      }
+      .edu-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+      .edu-tag {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 0.18rem 0.5rem;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--text-2);
+      }
+
+      /* ════════════════════ CERTS ════════════════════ */
+      .cert-list {
+        display: flex;
+        flex-direction: column;
+      }
+      .cert-row {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 1.5rem;
+        align-items: center;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .cert-row:last-child {
+        border-bottom: none;
+      }
+      .cert-year {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--fe);
+        letter-spacing: 0.3px;
+        text-align: center;
+        padding: 0.2rem 0;
+      }
+      .cert-name {
+        font-size: 0.87rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.4;
+      }
+      .cert-award {
+        color: #fbbf24;
+      }
+
+      /* ════════════════════ CONTACT ════════════════════ */
+      .contact-intro {
+        font-size: 1rem;
+        color: var(--text-2);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        word-break: keep-all;
+      }
+      .contact-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .contact-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.4rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--border-2);
+        color: var(--text-2);
+        background: var(--bg-1);
+        transition: all 0.2s;
+      }
+      .contact-btn:hover {
+        border-color: var(--fe);
+        color: var(--fe);
+        background: var(--fe-dim);
+      }
+      .contact-btn svg {
+        flex-shrink: 0;
+        opacity: 0.7;
+      }
+
+      /* ════════════════════ FOOTER ════════════════════ */
+      footer {
+        padding: 2rem;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--text-3);
+        border-top: 1px solid var(--border);
+      }
+
+      /* ════════════════════ UTILS ════════════════════ */
+      @media (max-width: 640px) {
+        nav {
+          padding: 0 1.2rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 100px 1.2rem 60px;
+        }
+        .section {
+          padding: 4rem 1.2rem;
+        }
+        .hero-stats {
+          gap: 1.5rem;
+        }
+        .edu-item {
+          grid-template-columns: auto 1fr;
+        }
+        .edu-right {
+          grid-column: 1 / -1;
+          align-items: flex-start;
+          flex-direction: row;
+        }
+        .blog-hero {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── NAV ──────────────────────────────────── -->
+    <nav>
+      <div class="nav-logo">탁민주</div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#experience">경력</a></li>
+          <li><a href="#blog">블로그</a></li>
+          <li><a href="#skills">기술</a></li>
+          <li><a href="#education">학력</a></li>
+        </ul>
+        <a
+          href="https://min-99.tistory.com"
+          target="_blank"
+          rel="noopener"
+          class="nav-blog"
+          >Blog ↗</a
+        >
+      </div>
+    </nav>
+
+    <!-- ── HERO ─────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="hero-inner">
+        <div class="hero-tag">
+          <span class="dot"></span> Frontend Developer · 7년 경력
+        </div>
+
+        <h1>고객의 문제를 발견하고,<br />기술로 <em>임팩트</em>를 만듭니다</h1>
+
+        <p class="hero-sub">
+          풀스택 개발로 커리어를 시작해 프론트엔드 아키텍처 전문가로
+          성장했습니다.<br />
+          비즈니스 요구를 이해하고 확장 가능한 구조를 설계합니다.
+        </p>
+
+        <div class="hero-cta">
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+          >
+            <svg
+              width="14"
+              height="14"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path
+                d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"
+              />
+            </svg>
+            기술 블로그
+          </a>
+          <a
+            href="https://github.com/min-99"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            GitHub
+          </a>
+          <a href="mailto:takminjoo@gmail.com" class="btn btn-ghost">
+            <svg
+              width="14"
+              height="14"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,12 2,6" />
+            </svg>
+            Email
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">7+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Companies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.1</div>
+            <div class="stat-label">GPA / 4.5</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">70+</div>
+            <div class="stat-label">Blog Posts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── BLOG ─────────────────────────────────── -->
+    <section class="section" id="blog">
+      <div class="container">
+        <p class="section-eyebrow">Tech Blog</p>
+        <h2 class="section-title">기술 블로그</h2>
+        <p class="section-desc">
+          알고리즘, CS 개념, 개발 경험을 꾸준히 기록합니다. 현재 70개 이상의
+          게시글을 작성했습니다.
+        </p>
+
+        <a
+          href="https://min-99.tistory.com"
+          target="_blank"
+          rel="noopener"
+          class="blog-hero"
+        >
+          <div>
+            <div class="blog-hero-label">기술 블로그</div>
+            <div class="blog-hero-title">min-99.tistory.com</div>
+            <div class="blog-hero-url">
+              알고리즘 · CS · 개발 회고 · AWS · AI
+            </div>
+          </div>
+          <div class="blog-hero-arrow">↗</div>
+        </a>
+
+        <div class="blog-cats">
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="blog-cat"
+          >
+            <div class="blog-cat-icon">🧩</div>
+            <div class="blog-cat-name">알고리즘</div>
+            <div class="blog-cat-desc">DP · 탐색 · 정렬 · 수학 문제 풀이</div>
+          </a>
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="blog-cat"
+          >
+            <div class="blog-cat-icon">💡</div>
+            <div class="blog-cat-name">CS 질문</div>
+            <div class="blog-cat-desc">면접 준비 CS 핵심 개념 정리</div>
+          </a>
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="blog-cat"
+          >
+            <div class="blog-cat-icon">⚙️</div>
+            <div class="blog-cat-name">개발</div>
+            <div class="blog-cat-desc">프론트엔드 딥다이브 · 실무 인사이트</div>
+          </a>
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="blog-cat"
+          >
+            <div class="blog-cat-icon">☁️</div>
+            <div class="blog-cat-name">AI · AWS</div>
+            <div class="blog-cat-desc">SAA-C03 준비 · AI 활용 개발</div>
+          </a>
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="blog-cat"
+          >
+            <div class="blog-cat-icon">📓</div>
+            <div class="blog-cat-name">회고</div>
+            <div class="blog-cat-desc">프로젝트 · 커리어 경험 돌아보기</div>
+          </a>
+        </div>
+
+        <div class="blog-recent">
+          <div class="blog-recent-label">최근 게시글</div>
+          <div class="blog-posts">
+            <a
+              href="https://min-99.tistory.com"
+              target="_blank"
+              rel="noopener"
+              class="blog-post"
+            >
+              <span class="blog-post-cat cat-algo">알고리즘</span>
+              <span class="blog-post-title"
+                >최장 증가 부분 수열 (Longest Increasing Subsequence, LIS)</span
+              >
+              <span class="blog-post-date">2026.02.20</span>
+            </a>
+            <a
+              href="https://min-99.tistory.com"
+              target="_blank"
+              rel="noopener"
+              class="blog-post"
+            >
+              <span class="blog-post-cat cat-dev">개발</span>
+              <span class="blog-post-title"
+                >[Deep Dive] CJS와 ESM의 차이에 대해서 알고 계신가요?</span
+              >
+              <span class="blog-post-date">2026.02.12</span>
+            </a>
+            <a
+              href="https://min-99.tistory.com"
+              target="_blank"
+              rel="noopener"
+              class="blog-post"
+            >
+              <span class="blog-post-cat cat-algo">알고리즘</span>
+              <span class="blog-post-title">백준 1912번, 연속합 (DP)</span>
+              <span class="blog-post-date">2026.02.12</span>
+            </a>
+            <a
+              href="https://min-99.tistory.com"
+              target="_blank"
+              rel="noopener"
+              class="blog-post"
+            >
+              <span class="blog-post-cat cat-algo">알고리즘</span>
+              <span class="blog-post-title">소수(Prime) 구하기 — 최적화</span>
+              <span class="blog-post-date">2026.02.03</span>
+            </a>
+            <a
+              href="https://min-99.tistory.com"
+              target="_blank"
+              rel="noopener"
+              class="blog-post"
+            >
+              <span class="blog-post-cat cat-algo">알고리즘</span>
+              <span class="blog-post-title"
+                >최대공약수(GCD), 최소공배수(LCM) — 유클리드 호제법</span
+              >
+              <span class="blog-post-date">2026.02.02</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── EXPERIENCE ────────────────────────────── -->
+    <section class="section" id="experience">
+      <div class="container">
+        <p class="section-eyebrow">Work Experience</p>
+        <h2 class="section-title">경력 사항</h2>
+        <p class="section-desc">
+          2017년부터 풀스택 개발로 시작해 프론트엔드 아키텍처 전문가로
+          성장했습니다.
+        </p>
+
+        <div class="timeline-legend">
+          <div class="legend-item">
+            <span class="legend-dot fe"></span> Frontend Developer
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot fs"></span> Full Stack Developer
+          </div>
+        </div>
+
+        <div class="timeline">
+          <!-- 자이온 -->
+          <div class="tl-item">
+            <div class="tl-dot fe"></div>
+            <div class="tl-card fe">
+              <div class="tl-header">
+                <div>
+                  <div class="tl-company">자이온 (XAION)</div>
+                  <div class="tl-role">Frontend Developer</div>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-badge fe">Frontend</span>
+                  <span class="tl-period">2025.06 — 2025.10</span>
+                </div>
+              </div>
+              <p class="tl-quote">
+                경영진 유고로 인한 전사 사업 종료로 단기 재직했으나, 프론트엔드
+                아키텍처 표준화를 완수했습니다.
+              </p>
+              <div class="tl-tags">
+                <span class="tl-tag">React</span
+                ><span class="tl-tag">TypeScript</span>
+                <span class="tl-tag">TanStack Query</span
+                ><span class="tl-tag">TanStack Table</span>
+                <span class="tl-tag">Zustand</span
+                ><span class="tl-tag">Vanilla Extract CSS</span>
+                <span class="tl-tag">Storybook</span
+                ><span class="tl-tag">TurboRepo</span>
+                <span class="tl-tag">Docker</span><span class="tl-tag">AWS</span
+                ><span class="tl-tag">orval</span>
+              </div>
+              <div class="tl-achievements">
+                <div class="ach">
+                  <div class="ach-title">프론트엔드 품질 거버넌스 수립</div>
+                  <div class="ach-body">
+                    커스텀 ESLint 규칙 직접 작성·배포로 코드 컨벤션 강제화.
+                    Vanilla Extract CSS로 스타일 아키텍처 단일화.
+                  </div>
+                  <div class="ach-result">
+                    → 코드 컨벤션 준수율 20% → 85% 상향, 레거시 40% 개선
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">
+                    대규모 테이블 엔진 교체 (ag-grid → TanStack Table)
+                  </div>
+                  <div class="ach-body">
+                    1,000라인·52개 Props의 비대한 컴포넌트를 Headless UI
+                    방식으로 전환, 스타일·로직 완전 분리.
+                  </div>
+                  <div class="ach-result">
+                    → B2B 핵심 테이블 커스텀 자유도 확보, 복잡한 데이터 시각화
+                    100% 충족
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">
+                    Orval 커스텀 도입 — Type-Safe API 환경 구축
+                  </div>
+                  <div class="ach-body">
+                    OpenAPI 스펙 기반 React Query Hooks 자동 생성 파이프라인
+                    구축.
+                  </div>
+                  <div class="ach-result">
+                    → 수동 API 코드 작성 시간 0, API 버그 컴파일 타임 90% 이상
+                    사전 차단
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 누아 -->
+          <div class="tl-item">
+            <div class="tl-dot fe"></div>
+            <div class="tl-card fe">
+              <div class="tl-header">
+                <div>
+                  <div class="tl-company">누아 (NUUA)</div>
+                  <div class="tl-role">Frontend Developer</div>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-badge fe">Frontend</span>
+                  <span class="tl-period">2024.10 — 2025.05</span>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">React</span
+                ><span class="tl-tag">Next.js</span>
+                <span class="tl-tag">TypeScript</span
+                ><span class="tl-tag">TanStack Query</span>
+                <span class="tl-tag">Zustand</span
+                ><span class="tl-tag">Module Federation</span>
+                <span class="tl-tag">TurboRepo</span
+                ><span class="tl-tag">Vite</span>
+                <span class="tl-tag">Docker</span
+                ><span class="tl-tag">AWS</span>
+              </div>
+              <div class="tl-achievements">
+                <div class="ach">
+                  <div class="ach-title">
+                    모노레포(TurboRepo) 전환 — 프론트엔드 통합 아키텍처 수립
+                  </div>
+                  <div class="ach-body">
+                    6개 독립 레포의 순환 의존성·파편화된 설정을 TurboRepo로
+                    통합. TypeScript·ESLint·Prettier 공통화.
+                  </div>
+                  <div class="ach-result">
+                    → CI/CD 빌드·배포 속도 50% 개선 (10분 → 5분)
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">
+                    렌터카 예약 시스템 — 디자인 시스템 브릿지 설계
+                  </div>
+                  <div class="ach-body">
+                    신규 디자인 토큰 네이밍으로 기존 스타일에 접근하는 Mapping
+                    Layer 함수 개발. 향후 '함수명 치환'만으로 마이그레이션
+                    가능한 구조 설계.
+                  </div>
+                  <div class="ach-result">→ 개발 마감 기한 100% 준수</div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">
+                    공공 프로젝트 리딩 및 AWS Full-Stack 인프라 구축
+                  </div>
+                  <div class="ach-body">
+                    AWS ECR/EC2 컨테이너 배포 파이프라인 설계. AI 도구 전략
+                    활용으로 25페이지 관리자 페이지 80%를 1주일 만에 완성.
+                  </div>
+                  <div class="ach-result">
+                    → 인프라 세팅부터 관리자 기능 구현까지 단기간 완수
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 한샘 -->
+          <div class="tl-item">
+            <div class="tl-dot fe"></div>
+            <div class="tl-card fe">
+              <div class="tl-header">
+                <div>
+                  <div class="tl-company">한샘 (+인스테리어)</div>
+                  <div class="tl-role">Frontend Developer · 2년 10개월</div>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-badge fe">Frontend</span>
+                  <span class="tl-period">2021.09 — 2024.07</span>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">React</span
+                ><span class="tl-tag">Next.js</span>
+                <span class="tl-tag">TypeScript</span
+                ><span class="tl-tag">Styled-Components</span>
+                <span class="tl-tag">Storybook</span
+                ><span class="tl-tag">Chromatic</span>
+                <span class="tl-tag">Monorepo</span
+                ><span class="tl-tag">Yarn Berry</span>
+                <span class="tl-tag">Docker</span><span class="tl-tag">AWS</span
+                ><span class="tl-tag">Jest</span>
+              </div>
+              <div class="tl-achievements">
+                <div class="ach">
+                  <div class="ach-title">
+                    전사 디자인 시스템(HDS) v1.0 &amp; v2.0 설계 및 고도화
+                  </div>
+                  <div class="ach-body">
+                    PC·Mobile 멀티 플랫폼 대응 80개 이상 Base Component 개발.
+                    Storybook + Chromatic 시각적 회귀 테스트 자동화, SemVer 버전
+                    관리 정책 수립.
+                  </div>
+                  <div class="ach-result">
+                    → 신규 프로젝트 개발 공수 약 40% 절감, 전사 UI 품질 상향
+                    평준화
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">한샘몰 신규 개발 (DT 프로젝트)</div>
+                  <div class="ach-body">
+                    위치 기반 매장찾기 개발, 커스텀 달력 UI 직접 설계.
+                    React-spring · CSS Transition으로 네이티브 앱 수준의
+                    애니메이션 구현.
+                  </div>
+                  <div class="ach-result">
+                    → 하이브리드 환경에서 안정적인 서비스 런칭
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">전시 프로젝트 및 운영 효율화</div>
+                  <div class="ach-body">
+                    전시 페이지 전용 컴포넌트 규격 정의, 어드민 QA 이슈 전수
+                    조사 및 개선.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 크레비스 -->
+          <div class="tl-item">
+            <div class="tl-dot fs"></div>
+            <div class="tl-card fs">
+              <div class="tl-header">
+                <div>
+                  <div class="tl-company">크레비스파트너스 &nbsp;🏆</div>
+                  <div class="tl-role">
+                    주임연구원 (Full Stack Developer) · 3년 2개월
+                  </div>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-badge fs">Full Stack</span>
+                  <span class="tl-period">2018.03 — 2021.05</span>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">React</span
+                ><span class="tl-tag">TypeScript</span>
+                <span class="tl-tag">C#(.NET)</span
+                ><span class="tl-tag">MSSQL</span>
+                <span class="tl-tag">PHP</span><span class="tl-tag">Nginx</span>
+                <span class="tl-tag">Azure</span
+                ><span class="tl-tag">Service Worker</span>
+                <span class="tl-tag">Webpack</span
+                ><span class="tl-tag">SaaS</span>
+              </div>
+              <div class="tl-achievements">
+                <div class="ach">
+                  <div class="ach-title">
+                    도너스 모금함 — React 도입 주도 (기술 리더십)
+                  </div>
+                  <div class="ach-body">
+                    기술 발표로 경영진 설득 → Frontend TF 기술 리더로 초기
+                    환경·DevOps 구축 전 과정 진행. Lighthouse 성능 최적화 및
+                    WAI-ARIA 접근성 표준 준수.
+                  </div>
+                  <div class="ach-result">
+                    → 개발 생산성 향상 및 비즈니스 확장성 확보
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">
+                    결제 시스템 고도화 및 장애 대응 체계 구축
+                  </div>
+                  <div class="ach-body">
+                    결제 엔진 관심사 분리 리팩토링, 결제 오류 실시간 모니터링
+                    시스템 직접 구축.
+                  </div>
+                  <div class="ach-result">
+                    → 결제 시스템 장애 대응 시간 80% 단축
+                  </div>
+                </div>
+                <div class="ach">
+                  <div class="ach-title">
+                    오픈 API 서비스 구축 및 엔터프라이즈 보안 강화
+                  </div>
+                  <div class="ach-body">
+                    Payments·Grants 외부 개발자용 오픈 API 설계·배포. 주민번호
+                    암호화(D'Amo) 제어 SaaS 기능 제품화.
+                    서울대학교병원·충남대학교 등 주요 고객사 운영 안정화.
+                  </div>
+                  <div class="ach-result">→ 보안 사고 0건 달성</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 글로벌휴머니즘 -->
+          <div class="tl-item">
+            <div class="tl-dot fs"></div>
+            <div class="tl-card fs">
+              <div class="tl-header">
+                <div>
+                  <div class="tl-company">글로벌휴머니즘</div>
+                  <div class="tl-role">Full Stack Developer (현장실습)</div>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-badge fs">Full Stack</span>
+                  <span class="tl-period">2017.07 — 2018.02</span>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">PHP</span><span class="tl-tag">MySQL</span>
+                <span class="tl-tag">JavaScript</span
+                ><span class="tl-tag">jQuery</span>
+                <span class="tl-tag">Node.js</span>
+              </div>
+              <div class="tl-achievements">
+                <div class="ach">
+                  <div class="ach-title">
+                    하이브리드 앱 웹뷰 개발 및 SI 프로젝트 다수 참여
+                  </div>
+                  <div class="ach-body">
+                    PHP 기반 Android·iOS 하이브리드 앱 웹뷰 개발, 네이티브-웹
+                    브릿지 통신 구현. AM(All Market) 다국어 중고거래 앱 DB
+                    설계·구조 설계, 알파트로이 경마 베팅 앱 결제 연동.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── ACTIVITY ──────────────────────────────── -->
+    <section class="section" id="activity">
+      <div class="container">
+        <p class="section-eyebrow">Activity</p>
+        <h2 class="section-title">활동</h2>
+        <p class="section-desc">
+          개발 역량을 꾸준히 확장하며 다양한 활동을 이어가고 있습니다.
+        </p>
+
+        <div class="activity-list">
+          <div class="activity-row">
+            <div class="activity-row-left">
+              <div class="activity-row-title">알고리즘 스터디</div>
+              <div class="activity-row-period">2025 — 현재</div>
+              <span class="activity-row-badge">진행 중</span>
+            </div>
+            <div class="activity-row-desc">
+              카카오페이 손해보험 백엔드 개발자와 함께 매주 알고리즘 문제를 풀고
+              풀이 방법을 공유합니다. DP, 탐색, 자료구조 등 핵심 알고리즘을 깊이
+              있게 학습하며 블로그에 정리하고 있습니다.
+            </div>
+          </div>
+          <div class="activity-row">
+            <div class="activity-row-left">
+              <div class="activity-row-title">기술 블로그 운영</div>
+              <div class="activity-row-period">2024 — 현재</div>
+              <span class="activity-row-badge">70+ Posts</span>
+            </div>
+            <div class="activity-row-desc">
+              알고리즘 풀이, CS 개념, 실무 개발 경험을 꾸준히 기록합니다. AWS
+              SAA 준비 과정, 프론트엔드 딥다이브 등 다양한 주제를 다루며 현재
+              70개 이상의 글을 작성했습니다. →
+              <a
+                href="https://min-99.tistory.com"
+                target="_blank"
+                rel="noopener"
+                style="color: var(--fe); text-decoration: none"
+                >min-99.tistory.com ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── SKILLS ────────────────────────────────── -->
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="section-eyebrow">Tech Stack</p>
+        <h2 class="section-title">기술 스택</h2>
+        <p class="section-desc">실무에서 직접 활용한 기술들입니다.</p>
+
+        <div class="skill-table">
+          <div class="skill-row">
+            <div class="skill-cat">Core</div>
+            <div class="skill-chips">
+              <span class="chip primary">React</span>
+              <span class="chip primary">Next.js</span>
+              <span class="chip primary">TypeScript</span>
+              <span class="chip">JavaScript (ES6+)</span>
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Styling</div>
+            <div class="skill-chips">
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">Vanilla Extract</span>
+              <span class="chip">Styled-Components</span>
+              <span class="chip">CSS Modules</span>
+              <span class="chip">SCSS</span>
+              <span class="chip">CSS Animation</span>
+              <span class="chip">React Spring</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">State & Data</div>
+            <div class="skill-chips">
+              <span class="chip">TanStack Query</span>
+              <span class="chip">Zustand</span>
+              <span class="chip">TanStack Table</span>
+              <span class="chip">orval (OpenAPI)</span>
+              <span class="chip">Redux Toolkit</span>
+              <span class="chip">SWR</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Architecture</div>
+            <div class="skill-chips">
+              <span class="chip">TurboRepo</span>
+              <span class="chip">Module Federation</span>
+              <span class="chip">Monorepo</span>
+              <span class="chip">Yarn Berry</span>
+              <span class="chip">Design System</span>
+              <span class="chip">Headless UI</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Quality</div>
+            <div class="skill-chips">
+              <span class="chip">Storybook</span>
+              <span class="chip">Chromatic</span>
+              <span class="chip">Jest</span>
+              <span class="chip">ESLint (Custom)</span>
+              <span class="chip">Prettier</span>
+              <span class="chip">WAI-ARIA</span>
+              <span class="chip">Lighthouse</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Build & Infra</div>
+            <div class="skill-chips">
+              <span class="chip">Webpack</span>
+              <span class="chip">Vite</span>
+              <span class="chip">Babel</span>
+              <span class="chip">AWS (EC2/ECR/S3)</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Nginx</span>
+              <span class="chip">Azure</span>
+              <span class="chip">CI/CD</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Full Stack</div>
+            <div class="skill-chips">
+              <span class="chip">C# (.NET)</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">PHP</span>
+              <span class="chip">MSSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">REST API</span>
+              <span class="chip">Service Worker</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Tools</div>
+            <div class="skill-chips">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Figma</span>
+              <span class="chip">Jira</span>
+              <span class="chip">Notion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── EDUCATION ─────────────────────────────── -->
+    <section class="section" id="education">
+      <div class="container">
+        <p class="section-eyebrow">Education</p>
+        <h2 class="section-title">학력</h2>
+
+        <div class="edu-items">
+          <div class="edu-item">
+            <div class="edu-header">
+              <div>
+                <div class="edu-school">인하대학교</div>
+                <div class="edu-dept">소프트웨어융합공학과</div>
+                <div class="edu-period">2025.03 — 재학 중</div>
+              </div>
+              <div class="edu-badges">
+                <span class="status-badge">재학 중</span>
+                <span class="gpa-badge">GPA 4.1 / 4.5</span>
+              </div>
+            </div>
+            <div class="edu-detail">
+              <div class="edu-detail-row">
+                <span class="edu-detail-label">전공</span>
+                <span class="edu-detail-value"
+                  >알고리즘, 자료구조, 운영체제, 컴퓨터 네트워크, 데이터베이스
+                  등 CS 이론 학습. 현장 경력을 학문적 깊이로 보완 중.</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-header">
+              <div>
+                <div class="edu-school">미림마이스터고등학교</div>
+                <div class="edu-dept">뉴미디어솔루션과 · 소프트웨어 전공</div>
+                <div class="edu-period">2015.03 — 2018.02 · 졸업</div>
+              </div>
+              <div class="edu-badges">
+                <span
+                  class="status-badge"
+                  style="
+                    background: rgba(255, 255, 255, 0.05);
+                    color: var(--text-3);
+                  "
+                  >졸업</span
+                >
+              </div>
+            </div>
+            <div class="edu-detail">
+              <div class="edu-detail-row">
+                <span class="edu-detail-label">과정</span>
+                <span class="edu-detail-value"
+                  >UI/UX 설계, 웹·앱 개발, 데이터베이스, 네트워크 등 소프트웨어
+                  전반의 실무 교육. Java, PHP, JavaScript, HTML/CSS 중심
+                  커리큘럼.</span
+                >
+              </div>
+              <div class="edu-detail-row">
+                <span class="edu-detail-label">프로젝트</span>
+                <span class="edu-detail-value"
+                  >졸업 작품 프로젝트 개발 참여. 팀 단위 웹 서비스
+                  기획·설계·구현.</span
+                >
+              </div>
+              <div class="edu-detail-row">
+                <span class="edu-detail-label">현장실습</span>
+                <span class="edu-detail-value"
+                  >글로벌휴머니즘 현장실습 (2017.07 — 2018.02) — PHP 기반
+                  하이브리드 앱 웹뷰 개발, 다국어 중고거래 앱 DB 설계
+                  참여.</span
+                >
+              </div>
+              <div class="edu-detail-row">
+                <span class="edu-detail-label">취득</span>
+                <div class="edu-tags">
+                  <span class="edu-tag">정보처리기능사 (2017)</span>
+                  <span class="edu-tag">OCJP (2017)</span>
+                  <span class="edu-tag">엑셀 (2016)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── CERTS ─────────────────────────────────── -->
+    <section class="section" id="certs">
+      <div class="container">
+        <p class="section-eyebrow">Certificates</p>
+        <h2 class="section-title">자격증</h2>
+
+        <div class="cert-list">
+          <div class="cert-row">
+            <span class="cert-year">2026</span>
+            <span class="cert-name"
+              >AWS Certified Solutions Architect – Associate (SAA-C03)</span
+            >
+          </div>
+          <div class="cert-row">
+            <span class="cert-year">2025</span>
+            <span class="cert-name">정보처리기사</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-year">2017</span>
+            <span class="cert-name"
+              >Oracle Certified Java Programmer (OCJP)</span
+            >
+          </div>
+          <div class="cert-row">
+            <span class="cert-year">2017</span>
+            <span class="cert-name">정보처리기능사</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-year">2016</span>
+            <span class="cert-name">컴퓨터활용능력 (엑셀)</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-year cert-award">수상</span>
+            <span class="cert-name cert-award"
+              >크레비스파트너스 우수사원상</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- ── CONTACT ───────────────────────────────── -->
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="section-eyebrow">Contact</p>
+        <h2 class="section-title">연락처</h2>
+        <p class="contact-intro">
+          새로운 기회나 협업 제안은 언제든 환영합니다.
+        </p>
+
+        <div class="contact-buttons">
+          <a href="mailto:takminjoo@gmail.com" class="contact-btn">
+            <svg
+              width="15"
+              height="15"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,12 2,6" />
+            </svg>
+            takminjoo@gmail.com
+          </a>
+          <a
+            href="https://github.com/min-99"
+            target="_blank"
+            rel="noopener"
+            class="contact-btn"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            GitHub
+          </a>
+          <a
+            href="https://min-99.tistory.com"
+            target="_blank"
+            rel="noopener"
+            class="contact-btn"
+          >
+            <svg
+              width="15"
+              height="15"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"
+              />
+            </svg>
+            Tech Blog
+          </a>
+          <a
+            href="https://www.linkedin.com/in/%EB%AF%BC%EC%A3%BC%ED%83%81-6688bb18b/"
+            target="_blank"
+            rel="noopener"
+            class="contact-btn"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              />
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2025 탁민주 · Frontend Developer</footer>
+
+    <script>
+      // Intersection Observer for timeline items
+      const items = document.querySelectorAll(".tl-item");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      items.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
